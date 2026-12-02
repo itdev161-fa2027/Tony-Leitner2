@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
+import removeMarkdown from 'remove-markdown';
 import './PostCard.css';
 
 const PostCard = ({ post }) => {
+  const preview = removeMarkdown(post.body);
   const formatDate = (dateString) => new Date(dateString).toLocaleDateString(undefined, {
     year: 'numeric', month: 'long', day: 'numeric'
   });
@@ -14,7 +16,7 @@ const PostCard = ({ post }) => {
           <span className="post-author">By {post.user?.name || 'Unknown'}</span>
           <span className="post-date">{formatDate(post.createDate)}</span>
         </div>
-        <p className="post-preview">{post.body.substring(0, 150)}{post.body.length > 150 ? '...' : ''}</p>
+        <p className="post-preview">{preview.substring(0, 150)}{preview.length > 150 ? '...' : ''}</p>
         <span className="read-more">Read more {'\u2192'}</span>
       </Link>
     </div>

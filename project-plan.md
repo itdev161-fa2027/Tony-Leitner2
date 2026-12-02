@@ -25,9 +25,15 @@ What I will test:
 
 ### Task List
 
-1. Add the category field, allowed values, validation, and API filtering - project week 1
-2. Add Markdown rendering, a form preview, and readable post-card previews - project week 2
-3. Add category selection and display, then implement filtering and verify both enhancements - project week 3
+- [ ] Add the category field, allowed values, validation, and API filtering - project week 1
+- [x] Add Markdown rendering, a form preview, and readable post-card previews - project week 2
+- [ ] Add category selection and display, then implement filtering and verify both enhancements - project week 3
+
+### Completed: Markdown enhancement
+
+- [x] Added Markdown rendering with `react-markdown` and `remark-gfm` to post details and the live form preview. Raw HTML remains disabled.
+- [x] Updated post cards to show readable, Markdown-free excerpts limited to 150 characters.
+- [x] Verified the frontend production build, Markdown rendering for headings/bold/links, and that script tags are escaped as text.
 
 ### AI Usage
 

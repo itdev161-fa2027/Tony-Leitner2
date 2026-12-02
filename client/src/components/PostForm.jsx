@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import MarkdownContent from './MarkdownContent';
 import './PostForm.css';
 
 const PostForm = ({ mode, initialData, onSubmit, onCancel, loading, submitError }) => {
@@ -88,6 +89,11 @@ const PostForm = ({ mode, initialData, onSubmit, onCancel, loading, submitError 
           />
           {errors.body && <span className="field-error">{errors.body}</span>}
         </div>
+
+        <section className="post-preview" aria-labelledby="post-preview-heading">
+          <h3 id="post-preview-heading">Preview</h3>
+          <MarkdownContent>{body}</MarkdownContent>
+        </section>
 
         <div className="form-actions">
           <button type="button" className="cancel-button" onClick={onCancel} disabled={loading}>

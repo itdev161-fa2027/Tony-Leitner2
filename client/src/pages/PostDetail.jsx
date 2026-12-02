@@ -2,6 +2,7 @@ import { useContext, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AuthContext } from '../context/authContext';
 import { deletePost, getPostById } from '../services/api';
+import MarkdownContent from '../components/MarkdownContent';
 import './PostDetail.css';
 
 const PostDetail = () => {
@@ -71,9 +72,7 @@ const PostDetail = () => {
           </div>
         )}
 
-        <div className="post-detail-body">
-          {post.body.split('\n').map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-        </div>
+        <MarkdownContent>{post.body}</MarkdownContent>
       </article>
     </div>
   );

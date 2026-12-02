@@ -46,6 +46,23 @@
   min-height: 220px;
 }
 
+.post-preview {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  margin-top: 1.5rem;
+  padding: 1rem;
+}
+
+.post-preview h3 {
+  color: #374151;
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+}
+
+.post-preview .markdown-content {
+  font-size: 1rem;
+}
+
 .post-form .input-error {
   border-color: #dc2626;
 }
