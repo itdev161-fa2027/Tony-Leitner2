@@ -25,9 +25,9 @@ What I will test:
 
 ### Task List
 
-- [ ] Add the category field, allowed values, validation, and API filtering - project week 1
+- [x] Add the category field, allowed values, validation, and API filtering - project week 1
 - [x] Add Markdown rendering, a form preview, and readable post-card previews - project week 2
-- [ ] Add category selection and display, then implement filtering and verify both enhancements - project week 3
+- [x] Add category selection and display, then implement filtering and verify both enhancements - project week 3
 
 ### Completed: Markdown enhancement
 

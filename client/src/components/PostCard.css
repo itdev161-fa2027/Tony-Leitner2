@@ -4,6 +4,7 @@
 .post-card h2 { margin: 0 0 .5rem; color: #282c34; font-size: 1.5rem; }
 .post-meta { display: flex; gap: 1rem; margin-bottom: 1rem; font-size: .9rem; color: #666; }
 .post-author { font-weight: 600; }
+.post-category { background: #e0f2fe; color: #075985; border-radius: 999px; padding: 0.15rem 0.55rem; font-weight: 600; }
 .post-preview { color: #444; line-height: 1.6; margin-bottom: .5rem; }
 .read-more { color: #61dafb; font-weight: 500; }
 .post-card:hover .read-more { text-decoration: underline; }
