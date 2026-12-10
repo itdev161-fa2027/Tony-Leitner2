@@ -38,3 +38,6 @@ What I will test:
 ### AI Usage
 
 AI will be used to ensure the code can function and add the extra effects to the blog, I will write the methods myself and ask AI to fix them and explain WHY they work.
+
+UPDATE ON AI USAGE:
+AI was used to perfect the code and fiux any crashes and bugs and vuleralbilities in the code as VC wouldn't stop asking.
