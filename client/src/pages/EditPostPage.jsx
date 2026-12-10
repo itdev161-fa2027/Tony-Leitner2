@@ -42,11 +42,11 @@ const EditPostPage = () => {
     fetchPost();
   }, [id, user, navigate]);
 
-  const handleUpdatePost = async (title, body) => {
+  const handleUpdatePost = async (title, body, category) => {
     try {
       setSubmitting(true);
       setError('');
-      await updatePost(id, title, body);
+      await updatePost(id, title, body, category);
       navigate(`/posts/${id}`);
     } catch (err) {
       setError(err.response?.data?.errors?.[0]?.msg || 'Unable to update this post right now.');

@@ -34,8 +34,10 @@ export const loginUser = async (email, password) => {
   return response.data;
 };
 
-export const getPosts = async () => {
-  const response = await api.get('/posts');
+export const getPosts = async (category) => {
+  const response = await api.get('/posts', {
+    params: category && category !== 'All' ? { category } : {}
+  });
   return response.data;
 };
 
@@ -44,13 +46,13 @@ export const getPostById = async (id) => {
   return response.data;
 };
 
-export const createPost = async (title, body) => {
-  const response = await api.post('/posts', { title, body });
+export const createPost = async (title, body, category) => {
+  const response = await api.post('/posts', { title, body, category });
   return response.data;
 };
 
-export const updatePost = async (id, title, body) => {
-  const response = await api.put(`/posts/${id}`, { title, body });
+export const updatePost = async (id, title, body, category) => {
+  const response = await api.put(`/posts/${id}`, { title, body, category });
   return response.data;
 };
 

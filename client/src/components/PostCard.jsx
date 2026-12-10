@@ -14,6 +14,7 @@ const PostCard = ({ post }) => {
         <h2>{post.title}</h2>
         <div className="post-meta">
           <span className="post-author">By {post.user?.name || 'Unknown'}</span>
+          <span className="post-category">{post.category || 'General'}</span>
           <span className="post-date">{formatDate(post.createDate)}</span>
         </div>
         <p className="post-preview">{preview.substring(0, 150)}{preview.length > 150 ? '...' : ''}</p>

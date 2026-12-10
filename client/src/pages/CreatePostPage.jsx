@@ -17,11 +17,11 @@ const CreatePostPage = () => {
 
   if (!user) return null;
 
-  const handleCreatePost = async (title, body) => {
+  const handleCreatePost = async (title, body, category) => {
     try {
       setLoading(true);
       setError('');
-      await createPost(title, body);
+      await createPost(title, body, category);
       navigate('/');
     } catch (err) {
       setError(err.response?.data?.errors?.[0]?.msg || 'Unable to create your post right now.');

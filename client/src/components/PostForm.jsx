@@ -2,10 +2,21 @@ import { useEffect, useState } from 'react';
 import MarkdownContent from './MarkdownContent';
 import './PostForm.css';
 
+export const POST_CATEGORIES = [
+  'General',
+  'Technology',
+  'Lifestyle',
+  'Education',
+  'News',
+  'Entertainment',
+  'Other'
+];
+
 const PostForm = ({ mode, initialData, onSubmit, onCancel, loading, submitError }) => {
   const [formData, setFormData] = useState({
     title: initialData?.title || '',
-    body: initialData?.body || ''
+    body: initialData?.body || '',
+    category: initialData?.category || 'General'
   });
   const [errors, setErrors] = useState({});
 
@@ -13,12 +24,13 @@ const PostForm = ({ mode, initialData, onSubmit, onCancel, loading, submitError 
     if (initialData) {
       setFormData({
         title: initialData.title || '',
-        body: initialData.body || ''
+        body: initialData.body || '',
+        category: initialData.category || 'General'
       });
     }
   }, [initialData]);
 
-  const { title, body } = formData;
+  const { title, body, category } = formData;
 
   const onChange = (event) => {
     const { name, value } = event.target;
@@ -51,7 +63,7 @@ const PostForm = ({ mode, initialData, onSubmit, onCancel, loading, submitError 
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (!validateForm()) return;
-    await onSubmit(title.trim(), body.trim());
+    await onSubmit(title.trim(), body.trim(), category);
   };
 
   return (
@@ -88,6 +100,21 @@ const PostForm = ({ mode, initialData, onSubmit, onCancel, loading, submitError 
             disabled={loading}
           />
           {errors.body && <span className="field-error">{errors.body}</span>}
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="post-category">Category</label>
+          <select
+            id="post-category"
+            name="category"
+            value={category}
+            onChange={onChange}
+            disabled={loading}
+          >
+            {POST_CATEGORIES.map((option) => (
+              <option key={option} value={option}>{option}</option>
+            ))}
+          </select>
         </div>
 
         <section className="post-preview" aria-labelledby="post-preview-heading">

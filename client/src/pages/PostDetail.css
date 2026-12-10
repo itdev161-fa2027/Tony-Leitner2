@@ -2,6 +2,7 @@
 .post-detail h1 { color: #282c34; margin: 0 0 1rem; font-size: 2.5rem; line-height: 1.2; }
 .post-detail-meta { display: flex; gap: 1.5rem; padding-bottom: 1.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #f0f0f0; color: #666; }
 .post-detail-author { font-weight: 600; color: #282c34; }
+.post-detail-category { background: #e0f2fe; color: #075985; border-radius: 999px; padding: 0.15rem 0.55rem; font-weight: 600; }
 .post-actions { display: flex; gap: .75rem; margin: 0 0 1.5rem; }
 .edit-button,
 .delete-button { border: none; border-radius: 8px; padding: .7rem 1rem; font-weight: 600; cursor: pointer; }

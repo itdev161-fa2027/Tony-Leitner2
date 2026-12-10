@@ -5,7 +5,7 @@ import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 import connectDatabase from "./config/db.js";
 import User from "./models/user.js";
-import Post from "./models/Post.js";
+import Post, { POST_CATEGORIES } from "./models/Post.js";
 import auth from "./middleware/auth.js";
 import cors from "cors";
 
@@ -110,7 +110,22 @@ app.post(
 
 app.get("/api/posts", async (request, response) => {
   try {
-    const posts = await Post.find()
+    const { category } = request.query;
+    let filter = {};
+
+    if (category && category !== "All") {
+      if (!POST_CATEGORIES.includes(category)) {
+        return response.status(400).json({
+          errors: [{ msg: "Invalid category" }]
+        });
+      }
+
+      filter = category === "General"
+        ? { $or: [{ category: "General" }, { category: { $exists: false } }] }
+        : { category };
+    }
+
+    const posts = await Post.find(filter)
       .populate("user", "name")
       .sort({ createDate: -1 });
 
@@ -146,7 +161,9 @@ app.post(
   [
     auth,
     check("title", "Title is required").notEmpty(),
-    check("body", "Body is required").notEmpty()
+    check("body", "Body is required").notEmpty(),
+    check("category", "Category is required").notEmpty(),
+    check("category", "Invalid category").isIn(POST_CATEGORIES)
   ],
   async (request, response) => {
     const errors = validationResult(request);
@@ -156,11 +173,12 @@ app.post(
     }
 
     try {
-      const { title, body } = request.body;
+      const { title, body, category } = request.body;
       const newPost = new Post({
         user: request.user.id,
         title,
-        body
+        body,
+        category
       });
 
       const post = await newPost.save();
@@ -178,7 +196,9 @@ app.put(
   [
     auth,
     check("title", "Title is required").notEmpty(),
-    check("body", "Body is required").notEmpty()
+    check("body", "Body is required").notEmpty(),
+    check("category", "Category is required").notEmpty(),
+    check("category", "Invalid category").isIn(POST_CATEGORIES)
   ],
   async (request, response) => {
     const errors = validationResult(request);
@@ -188,7 +208,7 @@ app.put(
     }
 
     try {
-      const { title, body } = request.body;
+      const { title, body, category } = request.body;
       const post = await Post.findById(request.params.id);
 
       if (!post) {
@@ -201,6 +221,7 @@ app.put(
 
       post.title = title;
       post.body = body;
+      post.category = category;
       await post.save();
       await post.populate("user", "name");
       response.json(post);
